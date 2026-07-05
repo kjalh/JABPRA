@@ -6,16 +6,6 @@ const email = document.getElementById("email")
 const loginBtn = document.getElementById("loginBtn")
 const signBtn = document.getElementById("signupBtn")
 
-
-// async function try_login(){
-//     try{
-//         const login
-//     }
-//     catch(error){
-//         alert("로그인 실패")
-//     }
-// }
-
 signBtn.addEventListener("click", async() => {
     if(!userid.value || !password.value || !email.value || !name.value){
         alert("전부입력해라")
@@ -51,7 +41,3 @@ signBtn.addEventListener("click", async() => {
         alert("회원가입 실패")
     }
 })
-
-async function signup(data){
-    
-}

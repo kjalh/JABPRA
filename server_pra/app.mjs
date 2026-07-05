@@ -26,39 +26,12 @@ app.use("/post", postsRouter)
 
 app.use(express.static(path.join(__dirname,"public")))
 
+connectDB().then(() => {
+    app.listen(config.host.port, () => {
+        console.log("DB/웹 서버 실행 중...")
+    })
+}).catch(console.err)
 
-
-
-
-// connectDB().then(() => {
-//     app.listen(config.host.port, () => {
-//         console.log("DB/웹 서버 실행 중...")
-//     })
-// }).catch(console.err)
-
-async function startServer() { // 비동기로 연결
-    try {
-        await client.connect()
-        console.log("MongoDB 연결 성공!!")
-
-        const db = client.db(dbName)
-        memoCollection = db.collection("Xdb")
-
-        app.listen(PORT, () => {
-            console.log("서버 실행 중...")
-        })
-    } catch (error) {
-        console.log("MongoDB 연결 실패: ", error)
-    }
-}
-
-startServer()
-
-// connectDB().then(() => {
-//     app.listen(config.host.port, () => {
-//         console.log("DB/웹 서버 실행 중...")
-//     })
-// }).catch(console.err)
 
 
 app.post("/auth/signup", async(req, res) => { // resr 오타 수정
@@ -72,11 +45,9 @@ app.post("/auth/signup", async(req, res) => { // resr 오타 수정
             return res.status(400).json({ message: "정보가 누락되었습니다. 전부 입력해주세요." });
         }
 
-        // 3. DB에 저장하기
-        const db = client.db(dbName);
-        const usersCollection = db.collection("users"); // 회원정보를 담을 users 컬렉션 선택
+        // const db = client.db(dbName);
+        const usersCollection = db.collection("users"); 
 
-        // insertOne으로 DB에 데이터 넣기
         await usersCollection.insertOne({ 
             userid: userid, 
             password: password, 
@@ -84,11 +55,9 @@ app.post("/auth/signup", async(req, res) => { // resr 오타 수정
             name: name 
         });
 
-        // 4. 프론트엔드로 성공했다는 결과 보내기 (이 메시지가 아까 프론트쪽 data.message로 갑니다)
         res.status(201).json({ message: "회원가입이 성공적으로 완료되었습니다!" });
         
     } catch(error) {
-        // DB 연결 오류 등이 생겼을 때 콘솔에 에러를 찍고 프론트엔드에 실패 알림
         console.error("회원가입 DB 저장 중 오류:", error);
         res.status(500).json({ message: "서버 오류로 회원가입에 실패했습니다." });
     }
