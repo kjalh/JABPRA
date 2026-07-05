@@ -1,0 +1,81 @@
+/* 기본 초기화 및 화면 중앙 정렬 */
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    background-color: #f4f4f9;
+}
+
+/* index.html과 signup.html의 공통 흰색 박스 설정 */
+.container {
+    display: flex;
+    flex-direction: column; /* 컨테이너 내부 요소들을 수직으로 배치 (signup.html 적용) */
+    gap: 15px;              /* 요소들 사이의 간격 */
+    background-color: white;
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    width: 300px;
+}
+
+/* 제목(h2) 가운데 정렬 및 여백 조절 */
+.container h2 {
+    text-align: center;
+    margin: 0;
+    margin-bottom: 10px;
+}
+
+/* index.html에만 있는 input 묶음 영역 수직 정렬 */
+.login_input {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* 공통 입력창(input) 스타일 */
+input {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+    width: 100%;
+    box-sizing: border-box; /* 패딩 크기를 너비(width)에 포함시켜 삐져나가지 않게 함 */
+}
+
+/* 공통 버튼(button) 스타일 */
+button {
+    padding: 12px;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: bold;
+    color: white;
+    cursor: pointer;
+    width: 100%;
+    transition: background-color 0.2s;
+}
+
+/* index.html의 a 태그 꽉 채우기 및 밑줄 제거 */
+a {
+    text-decoration: none;
+    display: block; /* a 태그가 영역 전체를 차지하도록 설정 */
+    width: 100%;
+}
+
+/* 주요 동작 버튼 (로그인 버튼, 회원가입 완료 버튼) */
+#loginBtn, #signupBtn {
+    background-color: #007bff; /* 파란색 */
+}
+#loginBtn:hover, #signupBtn:hover {
+    background-color: #0056b3;
+}
+
+/* 페이지 이동 버튼 (index.html의 회원가입 창으로 가는 버튼) */
+a button {
+    background-color: #6c757d; /* 회색 */
+}
+a button:hover {
+    background-color: #5a6268;
+}
